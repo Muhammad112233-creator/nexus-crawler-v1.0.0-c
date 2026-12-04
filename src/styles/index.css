@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/*
+ * NEXUS CRAWLER design tokens.
+ * Keep colour values in sync with src/design/tokens.ts (enforced by tokens.test.ts).
+ */
+@theme {
+  --color-background: #080b14;
+  --color-foreground: #e6edf7;
+  --color-card: #111827;
+  --color-card-foreground: #e6edf7;
+  --color-popover: #0d1424;
+  --color-popover-foreground: #e6edf7;
+  --color-primary: #00d4ff;
+  --color-primary-foreground: #031018;
+  --color-accent: #8b5cf6;
+  --color-accent-soft: #a78bfa;
+  --color-accent-solid: #7c3aed;
+  --color-success: #22c55e;
+  --color-success-foreground: #04140a;
+  --color-warning: #f59e0b;
+  --color-destructive: #ef4444;
+  --color-destructive-solid: #b91c1c;
+  --color-muted: #1a2338;
+  --color-muted-foreground: #94a3b8;
+  --color-border: #1f2a44;
+  --color-input: #5b6b8c;
+  --color-ring: #00d4ff;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  --shadow-neon-cyan: 0 0 0 1px rgb(0 212 255 / 0.35), 0 0 28px -8px rgb(0 212 255 / 0.4);
+  --shadow-neon-purple: 0 0 0 1px rgb(139 92 246 / 0.4), 0 0 28px -8px rgb(139 92 246 / 0.45);
+
+  --animate-shimmer: shimmer 1.8s ease-in-out infinite;
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(60rem 30rem at 85% -10%, rgb(139 92 246 / 0.12), transparent 60%),
+      radial-gradient(50rem 28rem at -10% 0%, rgb(0 212 255 / 0.09), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgb(0 212 255 / 0.3);
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  /* Subtle dark scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-input) transparent;
+  }
+}
+
+/* Glassmorphism surface: translucent card colour + blur. */
+@utility glass {
+  background-color: color-mix(in oklab, var(--color-card) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--color-border) 85%, white 5%);
+}
+
+@utility neon-cyan {
+  border-color: rgb(0 212 255 / 0.4);
+  box-shadow: var(--shadow-neon-cyan);
+}
+
+@utility neon-purple {
+  border-color: rgb(139 92 246 / 0.45);
+  box-shadow: var(--shadow-neon-purple);
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(148 163 184 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Honour the user's reduced-motion preference for every CSS animation and transition. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
