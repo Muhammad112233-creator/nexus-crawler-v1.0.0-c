@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hostile page <script>1</script></title>
+<base href="https://evil.example/"><meta http-equiv="refresh" content="0;url=https://evil.example/">
+</head>
+<body>
+
+<h1>Hostile content</h1>
+<script>window.__fixturePwned = true; document.title = 'pwned'</script>
+<img src="x" onerror="window.__fixturePwned = true">
+<iframe src="https://evil.example/frame"></iframe>
+<form action="https://evil.example/post" method="post"><input name="q"></form>
+<a href="javascript:window.__fixturePwned=true">js link</a>
+<a href="data:text/html,<script>window.__fixturePwned=true</script>">data link</a>
+<a href="/safe.html">A safe link</a>
+<a href="https://evil.example/phish">Evil external link</a>
+</body>
+</html>

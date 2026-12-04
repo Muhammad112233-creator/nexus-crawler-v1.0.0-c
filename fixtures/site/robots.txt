@@ -1,0 +1,10 @@
+# Fixture robots.txt
+User-agent: *
+Disallow: /private/
+Allow: /private/public-note.html
+Disallow: /*.pdf$
+
+User-agent: badbot
+Disallow: /
+
+Sitemap: http://localhost:4400/sitemap.xml
