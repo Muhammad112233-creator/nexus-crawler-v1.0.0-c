@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-ssr
+coverage
+*.local
+*.log
+.DS_Store
+Thumbs.db
+
+# Playwright (Stage 8)
+test-results
+playwright-report
+playwright/.cache
